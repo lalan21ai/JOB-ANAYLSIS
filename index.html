@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobMap — Discover. Track. Get Hired.</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="jobmap-warm-theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">J</span><span>Job<span class="brand-light">Map</span><small>CAREER COMPASS</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="map"><span>⌖</span> Explore map</button>
+      <button class="nav-item" data-view="tracker"><span>▤</span> My tracker</button>
+      <button class="nav-item" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✦</span><b>Small steps, big career.</b><p>Every company you track brings you one step closer to your next opportunity.</p></div>
+        <div class="profile"><div class="avatar">U</div><div><b>My workspace</b><small>Personal job search</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR CAREER, ON THE MAP</div><h1 id="pageTitle">Explore companies</h1></div>
+        <div class="top-actions"><span class="saved-indicator"><i></i> Saved on this device</span><button class="primary-btn" id="addCompanyBtn">＋ Add company</button></div>
+      </header>
+
+      <section id="mapView" class="view active">
+        <div class="map-layout">
+          <div class="map-column">
+            <div class="search-panel">
+              <div class="search-input-wrap"><span>⌕</span><input id="locationSearch" placeholder="Search a city or area (e.g. Trichy)" /><button id="searchLocationBtn">Search</button></div>
+              <div class="filter-row">
+                <select id="categoryFilter"><option value="all">All IT categories</option><option>IT services</option><option>Software company</option><option>Startup</option><option>SaaS</option><option>BPO / ITES</option><option>Other</option></select>
+                <select id="radiusFilter"><option value="3000">3 km radius</option><option value="5000" selected>5 km radius</option><option value="10000">10 km radius</option><option value="25000">25 km radius</option></select>
+                <button class="outline-btn" id="nearMeBtn">◎ Use my location</button>
+                <button class="outline-btn" id="pinModeBtn">＋ Pin on map</button>
+                <button class="outline-btn" id="discoverBtn">⌕ Discover nearby</button>
+              </div>
+            </div>
+            <div class="map-wrap">
+    <div id="map"></div>
+    <div class="map-hint" id="mapHint">Select a pin to view company details</div>
+</div>
+            <div class="legend"><b>TRACKING STATUS</b><span><i class="dot gray"></i> Saved</span><span><i class="dot blue"></i> Visited</span><span><i class="dot purple"></i> Resume sent</span><span><i class="dot green"></i> Applied</span><span><i class="dot orange"></i> Interview</span><span><i class="dot red"></i> Rejected</span><span><i class="dot teal"></i> Offer</span></div>
+          </div>
+          <aside class="results-panel">
+            <div class="panel-heading"><div><h2>Companies nearby</h2><p id="resultCount">Your tracked companies</p></div><span class="count-pill" id="nearbyCount">0</span></div>
+            <div class="mini-search"><span>⌕</span><input id="companySearch" placeholder="Search companies..." /></div>
+            <div id="companyList" class="company-list"></div>
+            <div class="data-note">Company discovery uses OpenStreetMap data when available. Results may be incomplete. You can always add a company manually.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="trackerView" class="view">
+        <div class="stats-row" id="trackerStats"></div>
+        <div class="content-card">
+          <div class="card-toolbar"><div><h2>My companies</h2><p>Manage every opportunity in one place.</p></div><div class="toolbar-actions"><input id="trackerSearch" class="text-input" placeholder="Search tracker..." /><select id="statusFilter" class="text-input"><option value="all">All statuses</option><option value="saved">Saved</option><option value="visited">Visited</option><option value="resume">Resume sent</option><option value="applied">Applied</option><option value="interview">Interview</option><option value="rejected">Rejected</option><option value="offer">Offer</option></select><button class="outline-btn" id="exportBtn">↓ Export CSV</button></div></div>
+          <div class="table-scroll"><table><thead><tr><th>COMPANY</th><th>CATEGORY</th><th>STATUS</th><th>ROLE</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody id="trackerTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="dashboardView" class="view">
+        <div class="dashboard-intro"><h2>Your job search at a glance</h2><p>Keep your momentum. Review your progress and follow-ups.</p></div>
+        <div class="stats-row dashboard-stats" id="dashboardStats"></div>
+        <div class="dashboard-grid"><div class="content-card"><h2>Follow-up reminders</h2><p class="muted">Companies that need your attention.</p><div id="followupList" class="followup-list"></div></div><div class="content-card"><h2>Application pipeline</h2><p class="muted">Where your opportunities stand.</p><div id="pipelineList" class="pipeline-list"></div></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="companyModal">
+    <form class="modal" id="companyForm">
+      <div class="modal-header"><div><div class="eyebrow">COMPANY WORKSPACE</div><h2 id="modalTitle">Add a company</h2></div><button type="button" class="icon-btn" id="closeModal">×</button></div>
+      <input type="hidden" id="companyId">
+      <div class="form-grid">
+        <label class="full">Company name *<input id="name" required placeholder="e.g. ABC Technologies"></label>
+        <label>Category<select id="category"><option>IT services</option><option>Software company</option><option>Startup</option><option>SaaS</option><option>BPO / ITES</option><option>Other</option></select></label>
+        <label>Status<select id="status"><option value="saved">Saved</option><option value="visited">Visited</option><option value="resume">Resume sent</option><option value="applied">Applied</option><option value="interview">Interview</option><option value="rejected">Rejected</option><option value="offer">Offer</option></select></label>
+        <label class="full">Address<input id="address" placeholder="Office address / area"></label>
+        <label>Website<input id="website" type="url" placeholder="https://example.com"></label>
+        <label>Contact person<input id="contact" placeholder="Optional"></label>
+        <label>Email<input id="email" type="email" placeholder="hr@example.com"></label>
+        <label>Phone<input id="phone" type="tel" placeholder="Optional"></label>
+        <label>Job role
+  <input id="role" placeholder="e.g. Python Developer">
+</label>
+
+<label>Job type
+  <select id="jobType">
+    <option value="Full-time">Full-time</option>
+    <option value="Internship">Internship</option>
+    <option value="Part-time">Part-time</option>
+    <option value="Contract">Contract</option>
+    <option value="Freelance">Freelance</option>
+  </select>
+</label>
+
+<label>Work mode
+  <select id="workMode">
+    <option value="On-site">On-site</option>
+    <option value="Remote">Remote</option>
+    <option value="Hybrid">Hybrid</option>
+  </select>
+</label>
+
+<label>Salary / Stipend
+  <input id="salary" placeholder="e.g. ₹15,000/month">
+</label>
+
+<label>Priority
+  <select id="priority">
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+    <option value="Low">Low</option>
+  </select>
+</label>
+
+<label>Application source
+  <input id="source" placeholder="LinkedIn, Naukri, Website...">
+</label>
+
+<label>Job URL
+  <input id="jobUrl" type="url" placeholder="https://...">
+</label>
+        <label>Date visited<input id="visitedDate" type="date"></label>
+        <label>Resume sent date<input id="resumeDate" type="date"></label>
+        <label>Date applied<input id="appliedDate" type="date"></label>
+        <label>Follow-up date<input id="followupDate" type="date"></label>
+        <label class="full">Notes<textarea id="notes" rows="3" placeholder="What did you discuss? What should you remember?"></textarea></label>
+      </div>
+      <div class="modal-footer"><button type="button" class="danger-text" id="deleteCompanyBtn">Delete company</button><div><button type="button" class="outline-btn" id="cancelModal">Cancel</button><button class="primary-btn" type="submit">Save company</button></div></div>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
