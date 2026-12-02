@@ -118,3 +118,486 @@
     }
 
 }
+/* =========================================
+   JOBMAP RESPONSIVE DESIGN UPGRADE
+   Desktop, Tablet and Mobile
+========================================= */
+
+/* Prevent horizontal overflow */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.app-shell,
+.main,
+.map-column {
+    min-width: 0;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 20px 12px;
+    }
+
+    .main {
+        padding: 22px 16px;
+    }
+
+    .map-layout {
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 12px;
+    }
+
+    .filter-row {
+        gap: 7px;
+    }
+
+    .filter-row select,
+    .filter-row button {
+        flex: 1 1 auto;
+    }
+
+    .map-wrap,
+    #map {
+        min-height: 400px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 780px) {
+
+    /* Main application */
+
+    .app-shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* Navigation */
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 12px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        z-index: 1500;
+        background: rgba(255,255,255,0.96);
+        backdrop-filter: blur(12px);
+    }
+
+    .brand {
+        margin: 0 auto 0 0;
+        flex-shrink: 0;
+        font-size: 16px;
+    }
+
+    .brand-mark {
+        width: 32px;
+        height: 32px;
+    }
+
+    .brand small,
+    .nav-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        flex-shrink: 0;
+        padding: 9px 10px;
+        border-radius: 8px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .nav-item span {
+        font-size: 15px;
+    }
+
+    /* Main content */
+
+    .main {
+        width: 100%;
+        padding: 16px 12px 25px;
+    }
+
+    /* Header */
+
+    .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .top-actions {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .saved-indicator {
+        display: inline-block;
+        font-size: 10px;
+    }
+
+    .primary-btn {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    /* Map layout */
+
+    .map-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        min-height: auto;
+    }
+
+    .map-column {
+        width: 100%;
+    }
+
+    /* Search panel */
+
+    .search-panel {
+        padding: 11px;
+    }
+
+    .search-input-wrap {
+        width: 100%;
+    }
+
+    .search-input-wrap input {
+        min-width: 0;
+        font-size: 12px;
+    }
+
+    .search-input-wrap button {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    /* Filters */
+
+    .filter-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .filter-row select,
+    .filter-row button {
+        width: 100%;
+        min-width: 0;
+        min-height: 40px;
+        font-size: 11px;
+        padding: 9px 7px;
+    }
+
+    /* Map */
+
+    .map-wrap {
+        width: 100%;
+        height: 55vh;
+        min-height: 350px;
+        max-height: 550px;
+        flex: none;
+    }
+
+    #map {
+        width: 100%;
+        height: 100%;
+        min-height: 350px;
+    }
+
+    .map-hint {
+        max-width: 85%;
+        font-size: 9px;
+        text-align: center;
+    }
+
+    /* Map legend */
+
+    .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 11px;
+    }
+
+    .legend b {
+        width: 100%;
+    }
+
+    /* Company results */
+
+    .results-panel {
+        width: 100%;
+        min-height: 300px;
+        padding: 14px;
+    }
+
+    .company-list {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .company-item {
+        padding: 14px 8px;
+    }
+
+    /* Tracker */
+
+    .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .content-card {
+        padding: 14px;
+    }
+
+    .card-toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .toolbar-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .toolbar-actions input,
+    .toolbar-actions select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    /* Dashboard */
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Company modal */
+
+    .modal-backdrop {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .modal {
+        width: 100%;
+        max-width: 550px;
+        max-height: 90dvh;
+        overflow-y: auto;
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .form-grid .full {
+        grid-column: auto;
+    }
+
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea {
+        min-height: 42px;
+        font-size: 14px;
+    }
+
+    .modal-footer {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .modal-footer > div {
+        display: flex;
+        gap: 6px;
+    }
+
+    /* Toast */
+
+    .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 15px;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE PHONES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        gap: 4px;
+        padding: 10px 7px;
+    }
+
+    .brand {
+        gap: 6px;
+        font-size: 14px;
+    }
+
+    .brand-mark {
+        width: 29px;
+        height: 29px;
+    }
+
+    .nav-item {
+        padding: 8px 6px;
+        font-size: 10px;
+        gap: 3px;
+    }
+
+    .nav-item span {
+        font-size: 13px;
+    }
+
+    .main {
+        padding: 13px 9px 20px;
+    }
+
+    .topbar h1 {
+        font-size: 18px;
+    }
+
+    .filter-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .map-wrap {
+        height: 50vh;
+        min-height: 320px;
+    }
+
+    #map {
+        min-height: 320px;
+    }
+
+    .stats-row {
+        gap: 7px;
+    }
+
+    .stat-card {
+        padding: 11px;
+    }
+
+    .stat-card strong {
+        font-size: 19px;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modal-footer > div {
+        width: 100%;
+    }
+
+    .modal-footer > div button {
+        flex: 1;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+
+    .brand {
+        font-size: 12px;
+    }
+
+    .nav-item {
+        font-size: 9px;
+        padding: 7px 5px;
+    }
+
+    .nav-item span {
+        font-size: 12px;
+    }
+
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .map-wrap {
+        height: 45vh;
+        min-height: 290px;
+    }
+
+    #map {
+        min-height: 290px;
+    }
+
+}
